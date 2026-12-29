@@ -1,0 +1,20 @@
+# Optional Demo/Test Profile using H2 in MySQL compatibility mode.
+# Primary default configuration in application.yml uses MySQL 8.0.
+# Run with: mvn spring-boot:run -Dspring-boot.run.profiles=demo
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:eventflow_demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
