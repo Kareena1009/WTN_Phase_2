@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "Day-04 Validation & Exception Handling",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST Valid Student (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8080/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Meera Krishnan\",\n  \"department\": \"Computer Science\",\n  \"email\": \"meera.krishnan@college.edu\",\n  \"marks\": 91.0\n}"
+        }
+      }
+    },
+    {
+      "name": "POST Invalid Student (400 Validation Failed)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8080/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"\",\n  \"email\": \"not-an-email\",\n  \"marks\": 150.0\n}"
+        }
+      }
+    },
+    {
+      "name": "GET Missing Student (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/999"
+      }
+    }
+  ]
+}

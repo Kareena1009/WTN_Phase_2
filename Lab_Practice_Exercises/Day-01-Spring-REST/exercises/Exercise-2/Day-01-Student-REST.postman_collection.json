@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Day 01 - Student REST API",
+    "_postman_id": "d01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+    "description": "Importable Postman v2.1 collection for testing all Day 01 Student Management CRUD REST endpoints including positive and 404 negative scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "createdStudentId",
+      "value": "6",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Students (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is an array with at least 5 students', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "    pm.expect(jsonData.length).to.be.at.least(5);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Student by ID (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returned student matches ID 1', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.studentId).to.eql(1);",
+              "    pm.expect(jsonData.studentName).to.eql('Aarav Sharma');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "1"]
+        }
+      }
+    },
+    {
+      "name": "3. GET Missing Student (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Error message explains missing student', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.include('999');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        }
+      }
+    },
+    {
+      "name": "4. POST Create Student (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Student ID generated and Location header present', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.studentId).to.be.a('number');",
+              "    pm.collectionVariables.set('createdStudentId', jsonData.studentId);",
+              "    pm.expect(pm.response.headers.get('Location')).to.include('/students/');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Meera Krishnan\",\n  \"department\": \"Cyber Security\",\n  \"email\": \"meera.krishnan@college.edu\",\n  \"marks\": 89.5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "5. PUT Update Student (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Student marks updated to 93.0', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.marks).to.eql(93.0);",
+              "    pm.expect(jsonData.department).to.eql('AI & Cyber Security');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Meera Krishnan\",\n  \"department\": \"AI & Cyber Security\",\n  \"email\": \"meera.krishnan@college.edu\",\n  \"marks\": 93.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{createdStudentId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. PUT Missing Student (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Ghost Student\",\n  \"department\": \"Unknown\",\n  \"email\": \"ghost@college.edu\",\n  \"marks\": 50.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE Student (204 No Content)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 204', function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{createdStudentId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. DELETE Missing Student (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: kafka-consumer-display
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: marks-display-group
+      auto-offset-reset: earliest
+
+app:
+  kafka:
+    topic: student-events

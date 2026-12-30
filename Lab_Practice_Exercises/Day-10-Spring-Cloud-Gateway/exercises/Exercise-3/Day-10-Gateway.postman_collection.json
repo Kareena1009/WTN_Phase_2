@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Day-10 Spring Cloud Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway -> Student Service",
+      "request": { "method": "GET", "url": "http://localhost:8080/api/students" }
+    },
+    {
+      "name": "Gateway -> Course Service",
+      "request": { "method": "GET", "url": "http://localhost:8080/api/courses" }
+    },
+    {
+      "name": "Gateway -> Marks Service",
+      "request": { "method": "GET", "url": "http://localhost:8080/api/marks/student/1" }
+    }
+  ]
+}

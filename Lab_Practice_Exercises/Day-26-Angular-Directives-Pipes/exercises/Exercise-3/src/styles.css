@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; background: #f4f6fb; padding: 2rem; }
+.badge { padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
+.high { background: #dcfce7; color: #166534; }
+.avg { background: #fef3c7; color: #92400e; }

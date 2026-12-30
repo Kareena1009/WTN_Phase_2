@@ -1,0 +1,44 @@
+{
+  "normalResponse_HTTP_200": {
+    "studentId": 1,
+    "studentName": "Aarav Sharma",
+    "department": "Computer Science",
+    "course": {
+      "id": 101,
+      "code": "CS301",
+      "name": "Data Structures and Algorithms",
+      "department": "Computer Science",
+      "credits": 4
+    },
+    "fallback": false,
+    "status": "OK",
+    "message": "Course details retrieved from Course Service.",
+    "errorReason": null,
+    "timestamp": "2026-12-30T08:40:00Z"
+  },
+  "fallbackResponse_HTTP_200_Degraded": {
+    "studentId": 2,
+    "studentName": "Priya Nair",
+    "department": "Electronics",
+    "course": {
+      "id": 0,
+      "code": "N/A",
+      "name": "Unavailable (Cached Fallback)",
+      "department": "Electronics",
+      "credits": 0
+    },
+    "fallback": true,
+    "status": "DEGRADED",
+    "message": "Course Service is temporarily unavailable. Returning fallback data.",
+    "errorReason": "RuntimeException: Connection refused: port 8082",
+    "timestamp": "2026-12-30T08:40:05Z"
+  },
+  "alternativeStrictContract_HTTP_503": {
+    "note": "Use HTTP 503 Service Unavailable if API consumers must treat degraded responses as retryable errors instead of partial HTTP 200 payloads.",
+    "status": 503,
+    "body": {
+      "fallback": true,
+      "message": "Course Service is temporarily unavailable. Returning fallback data."
+    }
+  }
+}

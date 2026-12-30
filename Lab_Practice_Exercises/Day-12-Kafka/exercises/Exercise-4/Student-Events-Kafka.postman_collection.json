@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Day 12 - Kafka Student Events",
+    "_postman_id": "d12-kafka-student-events-001",
+    "description": "Postman collection to publish realistic student registration events to the Kafka Producer API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Publish Event - Aarav Sharma",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"name\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@college.edu\"\n}"
+        },
+        "url": { "raw": "http://localhost:8081/api/events/students", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "events", "students"] }
+      }
+    },
+    {
+      "name": "Publish Event - Priya Nair",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 2,\n  \"name\": \"Priya Nair\",\n  \"department\": \"Electronics\",\n  \"email\": \"priya.nair@college.edu\"\n}"
+        },
+        "url": { "raw": "http://localhost:8081/api/events/students", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "events", "students"] }
+      }
+    },
+    {
+      "name": "Publish Event - Rohan Verma",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 3,\n  \"name\": \"Rohan Verma\",\n  \"department\": \"Information Technology\",\n  \"email\": \"rohan.verma@college.edu\"\n}"
+        },
+        "url": { "raw": "http://localhost:8081/api/events/students", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "events", "students"] }
+      }
+    },
+    {
+      "name": "Publish Event - Ananya Iyer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 4,\n  \"name\": \"Ananya Iyer\",\n  \"department\": \"Data Science\",\n  \"email\": \"ananya.iyer@college.edu\"\n}"
+        },
+        "url": { "raw": "http://localhost:8081/api/events/students", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "events", "students"] }
+      }
+    },
+    {
+      "name": "Publish Event - Karthik Reddy",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 5,\n  \"name\": \"Karthik Reddy\",\n  \"department\": \"Mechanical\",\n  \"email\": \"karthik.reddy@college.edu\"\n}"
+        },
+        "url": { "raw": "http://localhost:8081/api/events/students", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "events", "students"] }
+      }
+    }
+  ]
+}

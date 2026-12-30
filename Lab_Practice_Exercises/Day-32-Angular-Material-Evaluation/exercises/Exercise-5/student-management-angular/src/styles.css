@@ -1,0 +1,8 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html, body { height: 100%; margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background: #f5f7fb; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.kpi-card { padding: 16px; }
+.kpi-value { font-size: 1.75rem; font-weight: 700; color: #1976d2; margin-top: 6px; }
+.toolbar-spacer { flex: 1 1 auto; }
+.full-width { width: 100%; }

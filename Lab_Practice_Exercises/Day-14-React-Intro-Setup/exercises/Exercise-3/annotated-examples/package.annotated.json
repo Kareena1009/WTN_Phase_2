@@ -1,0 +1,25 @@
+{
+  "_comment_name": "Unique project identifier (lowercase, hyphen-separated)",
+  "name": "student-react-app",
+  "_comment_private": "Prevents accidentally publishing this practice app to the npm registry",
+  "private": true,
+  "version": "1.0.0",
+  "_comment_type": "Treats .js files as ES Modules (import/export syntax) by default",
+  "type": "module",
+  "_comment_scripts": "Shortcuts executed via 'npm run <script>'",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "_comment_dependencies": "Packages required at RUNTIME in the user's browser",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "_comment_devDependencies": "Tooling required ONLY during local dev and production build",
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.2",
+    "vite": "5.4.10"
+  }
+}

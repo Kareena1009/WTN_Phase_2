@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex3-student-class",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 3: Student class with access modifiers, constructor, and methods",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "studentId": 1,
+    "name": "Aarav Sharma",
+    "department": "Computer Science",
+    "email": "aarav.sharma@college.edu",
+    "eventType": "STUDENT_REGISTERED",
+    "eventTimestamp": "2026-12-30T08:45:01Z"
+  },
+  {
+    "studentId": 2,
+    "name": "Priya Nair",
+    "department": "Electronics",
+    "email": "priya.nair@college.edu",
+    "eventType": "STUDENT_REGISTERED",
+    "eventTimestamp": "2026-12-30T08:45:02Z"
+  },
+  {
+    "studentId": 3,
+    "name": "Rohan Verma",
+    "department": "Information Technology",
+    "email": "rohan.verma@college.edu",
+    "eventType": "STUDENT_REGISTERED",
+    "eventTimestamp": "2026-12-30T08:45:03Z"
+  },
+  {
+    "studentId": 4,
+    "name": "Ananya Iyer",
+    "department": "Data Science",
+    "email": "ananya.iyer@college.edu",
+    "eventType": "STUDENT_REGISTERED",
+    "eventTimestamp": "2026-12-30T08:45:04Z"
+  },
+  {
+    "studentId": 5,
+    "name": "Karthik Reddy",
+    "department": "Mechanical",
+    "email": "karthik.reddy@college.edu",
+    "eventType": "STUDENT_REGISTERED",
+    "eventTimestamp": "2026-12-30T08:45:05Z"
+  }
+]

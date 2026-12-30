@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; background: #f1f5f9; display: flex; justify-content: center; padding-top: 4rem; }
+.card { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; width: 340px; }
+.count-display { font-size: 3.5rem; font-weight: 700; color: #4f46e5; margin: 1rem 0; }
+.step-control { margin-bottom: 1.25rem; }
+.btn-row { display: flex; gap: 0.75rem; justify-content: center; }
+button { padding: 0.6rem 1.1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #e2e8f0; }
+button.primary { background: #4f46e5; color: #fff; }
+button.reset { background: #f59e0b; color: #fff; }

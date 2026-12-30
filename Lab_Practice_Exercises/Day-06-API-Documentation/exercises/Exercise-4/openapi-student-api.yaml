@@ -1,0 +1,113 @@
+openapi: 3.0.1
+info:
+  title: Student Management REST API
+  description: Interactive API documentation powered by Springdoc OpenAPI 3
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+paths:
+  /api/students:
+    get:
+      tags: [Students]
+      summary: List students
+      parameters:
+        - name: department
+          in: query
+          required: false
+          schema:
+            type: string
+          example: Computer Science
+      responses:
+        "200":
+          description: Students retrieved successfully
+    post:
+      tags: [Students]
+      summary: Register new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "201":
+          description: Student created
+        "400":
+          description: Validation error
+  /api/students/{id}:
+    get:
+      tags: [Students]
+      summary: Get student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          example: 1
+      responses:
+        "200":
+          description: Student found
+        "404":
+          description: Student not found
+    put:
+      tags: [Students]
+      summary: Update student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "200":
+          description: Student updated
+    delete:
+      tags: [Students]
+      summary: Delete student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Student deleted
+components:
+  schemas:
+    Student:
+      type: object
+      required: [studentName, department, email, marks]
+      properties:
+        studentId:
+          type: integer
+          format: int64
+          readOnly: true
+          example: 1
+        studentName:
+          type: string
+          example: Aarav Sharma
+        department:
+          type: string
+          example: Computer Science
+        email:
+          type: string
+          format: email
+          example: aarav.sharma@college.edu
+        marks:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          example: 88.5

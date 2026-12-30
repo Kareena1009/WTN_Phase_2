@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Day-08 Independent Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student Service (:8081) - GET All",
+      "request": { "method": "GET", "url": "http://localhost:8081/api/students" }
+    },
+    {
+      "name": "Student Service (:8081) - POST Create",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8081/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Neha Gupta\",\n  \"department\": \"Computer Science\",\n  \"email\": \"neha.gupta@college.edu\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Course Service (:8082) - GET All",
+      "request": { "method": "GET", "url": "http://localhost:8082/api/courses" }
+    },
+    {
+      "name": "Marks Service (:8083) - GET All",
+      "request": { "method": "GET", "url": "http://localhost:8083/api/marks" }
+    }
+  ]
+}

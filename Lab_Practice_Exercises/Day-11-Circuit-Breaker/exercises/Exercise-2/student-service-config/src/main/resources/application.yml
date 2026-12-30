@@ -1,0 +1,64 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: student-service
+
+course:
+  service:
+    url: http://localhost:8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents,retries,retryevents
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      courseServiceCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 6
+        minimumNumberOfCalls: 4
+        failureRateThreshold: 50
+        waitDurationInOpenState: 15s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        eventConsumerBufferSize: 20
+        recordExceptions:
+          - java.io.IOException
+          - java.util.concurrent.TimeoutException
+          - feign.FeignException
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+
+  # Optional Retry configuration (executes before circuit breaker opens)
+  retry:
+    instances:
+      courseServiceRetry:
+        maxAttempts: 2
+        waitDuration: 500ms
+        retryExceptions:
+          - feign.FeignException$ServiceUnavailable
+          - java.io.IOException
+
+  # Optional TimeLimiter configuration (useful with CompletableFuture/WebClient)
+  timelimiter:
+    instances:
+      courseServiceTimeLimiter:
+        timeoutDuration: 3s
+        cancelRunningFuture: true
+
+logging:
+  level:
+    io.github.resilience4j: DEBUG
+    com.wtn.student: INFO

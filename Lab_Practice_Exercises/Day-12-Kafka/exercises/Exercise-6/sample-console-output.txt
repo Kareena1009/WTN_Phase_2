@@ -1,0 +1,23 @@
+=============================================================
+  KAFKA EVENT RECEIVED  |  Topic: student-events
+-------------------------------------------------------------
+  Student ID : 1
+  Name       : Aarav Sharma
+  Department : Computer Science
+  Email      : aarav.sharma@college.edu
+  Event Type : STUDENT_REGISTERED
+  Partition  : 2   |   Offset: 0
+  Total Seen : 1
+=============================================================
+
+=============================================================
+  KAFKA EVENT RECEIVED  |  Topic: student-events
+-------------------------------------------------------------
+  Student ID : 2
+  Name       : Priya Nair
+  Department : Electronics
+  Email      : priya.nair@college.edu
+  Event Type : STUDENT_REGISTERED
+  Partition  : 0   |   Offset: 0
+  Total Seen : 2
+=============================================================

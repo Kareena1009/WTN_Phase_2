@@ -1,0 +1,10 @@
+{
+  "name": "day21-ex5-nodejs-core-concepts",
+  "version": "1.0.0",
+  "scripts": {
+    "modules": "node modules-demo.js",
+    "buffers": "node buffer-demo.js",
+    "fs": "node fs-demo.js",
+    "streams": "node stream-demo.js"
+  }
+}

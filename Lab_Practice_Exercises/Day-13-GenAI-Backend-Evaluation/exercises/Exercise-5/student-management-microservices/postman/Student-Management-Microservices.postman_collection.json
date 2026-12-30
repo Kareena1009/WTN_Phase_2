@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "Backend Mini Project - Student Management Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Gateway -> Get All Students", "request": { "method": "GET", "url": "http://localhost:8080/api/students" } },
+    { "name": "Gateway -> Get Student + Courses (Feign + Resilience4J)", "request": { "method": "GET", "url": "http://localhost:8080/api/students/1/details" } },
+    {
+      "name": "Gateway -> Register Student (Triggers Kafka)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8080/api/students",
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Siddharth Menon\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.menon@college.edu\",\n  \"marks\": 89.0\n}" }
+      }
+    },
+    { "name": "Gateway -> Get Courses", "request": { "method": "GET", "url": "http://localhost:8080/api/courses" } },
+    { "name": "Gateway -> Get Marks", "request": { "method": "GET", "url": "http://localhost:8080/api/marks" } }
+  ]
+}

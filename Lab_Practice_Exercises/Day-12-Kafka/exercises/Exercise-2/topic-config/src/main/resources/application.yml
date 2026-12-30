@@ -1,0 +1,12 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: kafka-topic-config
+  kafka:
+    bootstrap-servers: localhost:9092
+
+app:
+  kafka:
+    topic: student-events

@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://localhost:4200"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: student-service-route
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/api/students/**
+          filters:
+            - AddResponseHeader=X-Gateway-Route, STUDENT-SERVICE
+
+        - id: course-service-route
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/api/courses/**
+          filters:
+            - AddResponseHeader=X-Gateway-Route, COURSE-SERVICE
+
+        - id: marks-service-route
+          uri: lb://MARKS-SERVICE
+          predicates:
+            - Path=/api/marks/**
+          filters:
+            - AddResponseHeader=X-Gateway-Route, MARKS-SERVICE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

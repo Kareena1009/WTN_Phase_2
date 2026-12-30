@@ -1,0 +1,17 @@
+{
+  "circuitBreakers": {
+    "courseServiceCircuitBreaker": {
+      "failureRate": "75.0%",
+      "slowCallRate": "0.0%",
+      "failureRateThreshold": "50.0%",
+      "slowCallRateThreshold": "100.0%",
+      "bufferedCalls": 4,
+      "failedCalls": 3,
+      "slowCalls": 0,
+      "slowFailedCalls": 0,
+      "notPermittedCalls": 4,
+      "state": "OPEN"
+    }
+  },
+  "healthComponentStatus": "CIRCUIT_OPEN"
+}

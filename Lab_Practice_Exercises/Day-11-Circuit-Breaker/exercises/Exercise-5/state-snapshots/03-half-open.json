@@ -1,0 +1,17 @@
+{
+  "circuitBreakers": {
+    "courseServiceCircuitBreaker": {
+      "failureRate": "-1.0%",
+      "slowCallRate": "-1.0%",
+      "failureRateThreshold": "50.0%",
+      "slowCallRateThreshold": "100.0%",
+      "bufferedCalls": 1,
+      "failedCalls": 0,
+      "slowCalls": 0,
+      "slowFailedCalls": 0,
+      "notPermittedCalls": 0,
+      "state": "HALF_OPEN"
+    }
+  },
+  "note": "After waitDurationInOpenState (15s), Resilience4J permits 3 trial calls to test if Course Service recovered."
+}

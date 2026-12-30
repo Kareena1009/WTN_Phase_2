@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; background: #f4f6fb; padding: 2rem; }
+.container { max-width: 640px; margin: 0 auto; }
+.card { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+li { margin-bottom: 0.5rem; }

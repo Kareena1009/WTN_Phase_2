@@ -1,0 +1,15 @@
+{
+  "name": "day23-ex1-install-typescript",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 1: TypeScript installation, configuration, and verification",
+  "main": "dist/hello.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/hello.js",
+    "version-check": "tsc -v",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
